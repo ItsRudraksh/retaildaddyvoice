@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ===============================
+       CORE BACKGROUND SYSTEM
+       =============================== */
+    --background: 216 18% 4%;        /* #0B0D10 */
+    --foreground: 220 13% 91%;       /* #E5E7EB */
+
+    /* ===============================
+       SURFACES
+       =============================== */
+    --card: 216 18% 7%;              /* #11141A */
+    --card-foreground: 220 13% 91%;
+
+    --popover: 216 18% 7%;
+    --popover-foreground: 220 13% 91%;
+
+    /* ===============================
+       PRIMARY (TEAL)
+       =============================== */
+    --primary: 173 67% 50%;           /* #2DD4BF */
+    --primary-foreground: 216 18% 5%; /* dark text on teal */
+
+    /* ===============================
+       SECONDARY (INDIGO)
+       =============================== */
+    --secondary: 243 75% 59%;         /* #6366F1 */
+    --secondary-foreground: 220 13% 91%;
+
+    /* ===============================
+       MUTED / SUBTLE UI
+       =============================== */
+    --muted: 215 28% 17%;
+    --muted-foreground: 220 9% 65%;  /* #9CA3AF */
+
+    /* ===============================
+       ACCENT (GLASS / HOVER)
+       =============================== */
+    --accent: 215 28% 17%;
+    --accent-foreground: 220 13% 91%;
+
+    /* ===============================
+       DESTRUCTIVE
+       =============================== */
+    --destructive: 0 84% 60%;         /* #EF4444 */
+    --destructive-foreground: 0 0% 98%;
+
+    /* ===============================
+       BORDERS & INPUTS
+       =============================== */
+    --border: 216 8% 13%;             /* subtle white @ ~8% */
+    --input: 216 8% 13%;
+    --ring: 173 67% 50%;              /* teal focus ring */
+
+    /* ===============================
+       RADIUS
+       =============================== */
+    --radius: 0.75rem;
+
+    /* Chart Colors - Keeping defaults or adjusting to theme if needed */
+    --chart-1: 12 76% 61%; /* Teal */
+    --chart-2: 173 58% 39%; /* Indigo */
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+     /* ===============================
+       SIDEBAR
+       =============================== */
+    --sidebar-background: 216 18% 5%;
+    --sidebar-foreground: 220 13% 91%;
+    --sidebar-primary: 173 67% 50%;
+    --sidebar-primary-foreground: 216 18% 5%;
+    --sidebar-accent: 215 28% 17%;
+    --sidebar-accent-foreground: 220 13% 91%;
+    --sidebar-border: 216 8% 13%;
+    --sidebar-ring: 173 67% 50%;
+  }
+
+  /* Force dark mode variables even without .dark class since this is a dark-themed app */
+  .dark {
+    --background: 216 18% 4%;
+    --foreground: 220 13% 91%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  /* ===============================
+     GLASSMORPHISM UTILITIES
+     =============================== */
+  .bg-glass {
+    background-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .bg-glass-strong {
+    background-color: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

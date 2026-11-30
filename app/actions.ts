@@ -52,14 +52,12 @@ export type InventoryCommand = {
   price?: number;
 };
 
-/**
- * Get a temporary Deepgram API key for the client
- * This is safer than exposing the long-lived key
- */
-export async function getDeepgramApiKey() {
-  const deepgram = createClient(process.env.DEEPGRAM_API_KEY);
-  
+export async function getDeepgramApiKey(): Promise<string | null> {
+  const serverKey = process.env.DEEPGRAM_API_KEY;
+  if (!serverKey) return null;
+
   try {
+    const deepgram = createClient(serverKey);
     const projectsResult = await deepgram.manage.getProjects();
     if (!projectsResult.result?.projects?.[0]) {
       throw new Error("No Deepgram projects found");
@@ -73,10 +71,10 @@ export async function getDeepgramApiKey() {
     });
 
     if (error) throw error;
-    return result.key;
-  } catch (err) {
-    console.error('Failed to create temporary Deepgram key:', err);
-    return process.env.DEEPGRAM_API_KEY; 
+    return result?.key && result.key !== serverKey ? result.key : null;
+  } catch {
+    console.error('Failed to create a temporary Deepgram key');
+    return null;
   }
 }
 

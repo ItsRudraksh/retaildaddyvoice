@@ -59,7 +59,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
               style={{
-                bgcolor: 'var(--primary-muted)',
+                backgroundColor: 'var(--primary-muted)',
                 color: 'var(--primary)',
               }}
             >

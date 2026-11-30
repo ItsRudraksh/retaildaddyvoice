@@ -69,7 +69,10 @@ export default function InventoryPage() {
       console.log('[VOICE] State reset. Fetching Deepgram API key...');
 
       const key = await getDeepgramApiKey();
-      if (!key) throw new Error("Could not get voice API key");
+      if (!key) {
+        setError('Voice transcription is temporarily unavailable. Please try again.');
+        return;
+      }
       console.log('[VOICE] API key obtained. Creating Deepgram connection...');
 
       const deepgram = createClient(key);
